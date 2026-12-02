@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#18191A" />
+  <title>Para Você 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="tap-burst-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <button
+        id="btn-back"
+        class="icon-btn is-hidden"
+        type="button"
+        aria-label="Voltar para a tela anterior"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <nav class="progress-dots" aria-label="Progresso das telas">
+        <button class="progress-dot is-active" type="button" data-target="1" aria-label="Tela 1"></button>
+        <button class="progress-dot" type="button" data-target="2" aria-label="Tela 2"></button>
+        <button class="progress-dot" type="button" data-target="3" aria-label="Tela 3"></button>
+        <button class="progress-dot" type="button" data-target="4" aria-label="Tela 4"></button>
+      </nav>
+
+      <button
+        id="btn-sound"
+        class="icon-btn"
+        type="button"
+        aria-label="Ativar ou desativar som suave"
+        aria-pressed="true"
+      >
+        <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="icon-sound-off" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="screens-viewport">
+      <section id="screen-1" class="screen is-active" aria-labelledby="s1-title">
+        <div class="screen-inner screen-1-inner">
+          <div class="hero-emblem" aria-hidden="true">
+            <div class="emblem-ring emblem-ring-outer"></div>
+            <div class="emblem-ring emblem-ring-inner"></div>
+            <div class="emblem-heart">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path
+                  d="M32 54.5C32 54.5 9 39.8 9 22.8C9 15.1 15 9.5 22.2 9.5C26.8 9.5 30.2 11.9 32 15.3C33.8 11.9 37.2 9.5 41.8 9.5C49 9.5 55 15.1 55 22.8C55 39.8 32 54.5 32 54.5Z"
+                  stroke="#1494DF"
+                  stroke-width="2.6"
+                  fill="rgba(16, 40, 140, 0.35)"
+                />
+                <circle cx="45" cy="18" r="2.2" fill="#DD7FCB" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="s1-copy">
+            <p class="eyebrow-pill">Feito para você</p>
+            <h1 id="s1-title" class="s1-title">Tenho algo para te dizer</h1>
+            <p class="s1-subtitle">Aumente o brilho, toque na tela quando quiser e vem comigo.</p>
+          </div>
+
+          <button class="neon-btn neon-btn-primary" type="button" data-next="2">
+            <span class="neon-btn-shine" aria-hidden="true"></span>
+            <span class="neon-btn-label">Continuar</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-2" class="screen" aria-labelledby="s2-title">
+        <div id="hearts-playground" class="hearts-playground" aria-hidden="false"></div>
+
+        <div class="screen-inner screen-2-inner">
+          <div class="love-stats-bar">
+            <span class="stat-pill">
+              <span class="stat-dot"></span>
+              <span id="heart-tap-count">0</span> <span id="heart-tap-label">toques de carinho</span>
+            </span>
+            <button id="btn-spawn-love" class="mini-neon-btn" type="button">
+              + Corações
+            </button>
+          </div>
+
+          <div class="neon-card s2-card">
+            <div class="card-corner corner-tl" aria-hidden="true"></div>
+            <div class="card-corner corner-br" aria-hidden="true"></div>
+            <p class="card-kicker">Sempre no meu pensamento</p>
+            <h2 id="s2-title" class="neon-heading">Eu te amo</h2>
+            <p class="card-text">
+              Quero que você <strong>fique bem</strong>, em paz e leve.
+              Não existe nada no mundo que eu goste mais do que ver você
+              <span class="pink-highlight">sorridente</span> — o seu sorriso é a minha cena favorita da vida.
+            </p>
+            <p id="floating-love-toast" class="love-whisper" aria-live="polite">
+              Toque nos corações azuis flutuando pela tela
+            </p>
+          </div>
+
+          <button class="neon-btn neon-btn-primary" type="button" data-next="3">
+            <span class="neon-btn-shine" aria-hidden="true"></span>
+            <span class="neon-btn-label">Próxima surpresa</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-3" class="screen" aria-labelledby="s3-title">
+        <div class="screen-inner screen-3-inner">
+          <div class="s3-header">
+            <span class="eyebrow-pill eyebrow-pink">Para o seu sorriso</span>
+            <h2 id="s3-title" class="s3-title">Fique bem, meu bem</h2>
+            <p class="s3-lead">
+              Eu amo quando você sorri. Mesmo nos dias mais corridos, lembre que eu torço pela sua alegria todos os segundos.
+            </p>
+          </div>
+
+          <article class="neon-card shakespeare-card">
+            <div class="card-corner corner-tl" aria-hidden="true"></div>
+            <div class="card-corner corner-br" aria-hidden="true"></div>
+            <div class="quote-mark" aria-hidden="true">“</div>
+
+            <blockquote class="shakespeare-quote">
+              <span id="typed-quote" class="typed-text"></span><span id="typing-cursor" class="typing-cursor" aria-hidden="true">|</span>
+            </blockquote>
+
+            <footer id="quote-footer" class="quote-footer">
+              <cite class="quote-author">— William Shakespeare</cite>
+              <span class="quote-work">Hamlet</span>
+            </footer>
+
+            <div class="quote-controls">
+              <button id="btn-replay-typing" class="ghost-neon-btn" type="button">
+                ↻ Digitar de novo
+              </button>
+              <button id="btn-skip-typing" class="ghost-neon-btn" type="button">
+                Ver completo
+              </button>
+            </div>
+          </article>
+
+          <button class="neon-btn neon-btn-primary" type="button" data-next="4">
+            <span class="neon-btn-shine" aria-hidden="true"></span>
+            <span class="neon-btn-label">Continuar</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-4" class="screen" aria-labelledby="s4-title">
+        <div class="screen-inner screen-4-inner">
+          <div class="s4-header">
+            <div class="s4-title-row">
+              <h2 id="s4-title" class="s4-title">Em todas as línguas</h2>
+              <span class="discovery-badge">
+                <span id="lang-count">0</span>/<span id="lang-total">14</span>
+              </span>
+            </div>
+            <p class="s4-subtitle">Toque nos idiomas espalhados pela tela para abrir cada recado</p>
+          </div>
+
+          <div id="language-galaxy" class="language-galaxy" role="list"></div>
+
+          <div id="language-spotlight" class="neon-card language-spotlight" aria-live="polite">
+            <button id="btn-close-spotlight" class="spotlight-close" type="button" aria-label="Fechar recado">×</button>
+            <p id="spotlight-lang" class="spotlight-lang">Português</p>
+            <p id="spotlight-phrase" class="spotlight-phrase">Eu te amo</p>
+            <p id="spotlight-pronunciation" class="spotlight-pronunciation"></p>
+            <p id="spotlight-note" class="spotlight-note">
+              Toque em qualquer idioma acima para descobrir um jeito diferente de dizer que quero você bem e sorrindo.
+            </p>
+          </div>
+
+          <div class="s4-actions">
+            <button id="btn-heart-shower" class="neon-btn neon-btn-secondary" type="button">
+              <span class="neon-btn-label">Chuva de amor</span>
+            </button>
+            <button id="btn-final-message" class="neon-btn neon-btn-primary" type="button">
+              <span class="neon-btn-shine" aria-hidden="true"></span>
+              <span class="neon-btn-label">Recado final</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="final-modal" class="final-modal" role="dialog" aria-modal="true" aria-labelledby="final-modal-title" hidden>
+    <div class="final-modal-backdrop" id="final-modal-backdrop"></div>
+    <div class="neon-card final-modal-card">
+      <div class="card-corner corner-tl" aria-hidden="true"></div>
+      <div class="card-corner corner-br" aria-hidden="true"></div>
+      <span class="eyebrow-pill eyebrow-pink">Para sempre</span>
+      <h2 id="final-modal-title" class="neon-heading modal-heading">Sorria sempre</h2>
+      <p class="modal-body">
+        Independentemente do idioma ou do momento, meu maior desejo é que você <strong>fique bem</strong>,
+        se sinta amada e nunca perca esse sorriso que deixa tudo mais bonito.
+        <br /><br />
+        <strong>Eu te amo muito!</strong>
+      </p>
+      <div class="modal-actions">
+        <button id="btn-modal-hearts" class="neon-btn neon-btn-secondary" type="button">
+          <span class="neon-btn-label">Mais corações</span>
+        </button>
+        <button id="btn-restart" class="neon-btn neon-btn-primary" type="button">
+          <span class="neon-btn-shine" aria-hidden="true"></span>
+          <span class="neon-btn-label">Ver do início</span>
+        </button>
+      </div>
+      <button id="btn-close-modal" class="ghost-neon-btn modal-close-link" type="button">
+        Continuar explorando os idiomas
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
